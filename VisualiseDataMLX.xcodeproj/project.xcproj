@@ -30,6 +30,7 @@
         {
           "target": "VisualiseDataMLXUITests",
           "inclusions": [
+            "Constants/Constants.swift",
             "Enums/AccessIDs.swift",
           ],
         },

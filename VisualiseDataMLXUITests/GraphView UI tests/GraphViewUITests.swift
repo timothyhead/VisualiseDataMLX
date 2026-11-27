@@ -19,6 +19,7 @@ final class GraphViewUITests : XCTestCase {
     
 continueAfterFailure = false
 
+        app.launchArguments.append(Constants.UITests.launchArs)
         app.launch()
 
     }
@@ -37,11 +38,34 @@ continueAfterFailure = false
         XCTAssertTrue(exists, "The train button should exist")
         
     }
-
-    func testLaunchPerformance() throws {
-        // This measures how long it takes to launch your application.
-        measure(metrics: [XCTApplicationLaunchMetric()]) {
-            XCUIApplication().launch()
-        }
+    func testScatterGraphExists() {
+        
+        let graphPage = graphView
+        
+        let exists = graphPage.scatterGraphExists(timeout: 3)
+        
+        XCTAssertTrue(exists, "The scatter graph should exist")
+        
+        
     }
+    func testTrainButtonUpdatesChart() {
+    
+        
+        let graphPage = graphView
+        
+       var exists =  graphPage.pointExists(timeout: 3)
+        
+        XCTAssertFalse(exists, "The point should not exist")
+        
+        graphPage.pressTrainButton()
+        
+        exists = graphPage.pointExists(timeout: 3)
+        
+        XCTAssertTrue(exists, "The point should exist")
+
+        
+        
+        
+    }
+
 }

@@ -10,11 +10,11 @@ import Foundation
 struct DomainModel: Identifiable {
     
     let id: UUID = UUID()
+  
+    var chartData: [ChartDateModel]
     
-    var results: [String]
-    
-    init(results: [String] = []) {
-        self.results = results
+    init( chartData: [ChartDateModel] = []) {
+        self.chartData = chartData
     }
     
     

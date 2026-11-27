@@ -9,7 +9,7 @@ import Foundation
 @testable import VisualiseDataMLX
 
 enum DomainModelModifier {
-    case results([String])
+    case chartData([ChartDateModel])
 }
 @resultBuilder
 struct DomainModelDataBuilder {
@@ -23,20 +23,15 @@ extension DomainModel {
     
     @MainActor static func make(@DomainModelDataBuilder _ configuration: () -> [DomainModelModifier]) -> DomainModel {
         
-        var results: [String] = ["A result"]
+        var chartData: [ChartDateModel] = [ChartDateModel(x: 6, y: 2)]
         
         for modifier in configuration() {
             switch modifier {
-            case .results(let newValue):
-                results = newValue
-                
+            case .chartData(let newValue):
+                chartData = newValue
             }
         }
-        return DomainModel(results: results)
+        return DomainModel(chartData: chartData)
     }
 }
-/// in unit test
-//let expected = 45
-//let sut = ModelMLX.make {
-// ModelMLXModifier.firstValue(expected)
-//}
+

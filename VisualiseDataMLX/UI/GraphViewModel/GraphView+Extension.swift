@@ -9,6 +9,7 @@ import Foundation
 
 extension GraphView {
     
+    @Observable
     class ViewModel {
         
         var model: DomainModel = DomainModel()
@@ -19,8 +20,8 @@ extension GraphView {
         }
         
         func train() async {
-            let results: [String] = await engine.getResults()
-            model.results = results
+            let results: [ChartDateModel] = await engine.getResults()
+            model.chartData = results
         }
     }
     

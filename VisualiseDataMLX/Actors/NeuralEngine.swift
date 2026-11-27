@@ -11,18 +11,18 @@ import MLXNN
 import MLXOptimizers
 
 actor NeuralEngine: Trainable {
-  
     
-    var result: [String] = []
-
     
-   private func train() {
+    var result: [ChartDateModel] = []
+    
+    
+    private func train() {
         
-let model = LinearModel()
+        let model = LinearModel()
         
         let w: Float = 1.1
         let b: Float = 6
-     
+        
         
         let xs: MLXArray = MLXArray([0, 1, 2, 3, 4] as [Float], [5, 1])
         
@@ -52,15 +52,19 @@ let model = LinearModel()
         let predications = model(testXs)
         eval(predications)
         
+        let testValues: [Float] = testXs.asArray(Float.self)
         let predictedValues: [Float] = predications.asArray(Float.self)
         
         
-        for (x,y) in zip(0...10, predictedValues) {
-            result.append("x: \(x) -> predicted y: \(String(format: "%.2f", y)) (expected: \(1.1 * Float(x) + 6.0))")
+        //        for (x,y) in zip(0...10, predictedValues) {
+        //            result.append("x: \(x) -> predicted y: \(String(format: "%.2f", y)) (expected: \(1.1 * Float(x) + 6.0))")
+        //        }
+        for (x, y) in zip(testValues, predictedValues) {
+            result.append(ChartDateModel(x: x, y: y))
         }
     }
     
-    func getResults() -> [String] {
+    func getResults() async -> [ChartDateModel] {
         train()
         return result
     }

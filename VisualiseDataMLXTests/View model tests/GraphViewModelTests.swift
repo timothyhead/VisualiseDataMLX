@@ -15,7 +15,7 @@ struct GraphViewModelTests {
         
         // given
         
-        let expected: [String] = [Constants.UITests.results]
+        let expected: [ChartDateModel] = [ChartDateModel(x: Constants.UITests.result.x, y: Constants.UITests.result.y)]
         let engine: Trainable = MockEngine(stubResult: expected)
         let sut = GraphView.ViewModel(engine: engine)
         
@@ -25,19 +25,19 @@ struct GraphViewModelTests {
         
         // then
         
-        #expect(sut.model.results == expected, "The results in the domain model should be \(expected)")
+        #expect(sut.model.chartData == expected, "The results in the domain model should be \(expected)")
         
     }
     
     class MockEngine: Trainable {
         
-        let stubResult: [String]
+        let stubResult: [ChartDateModel]
         
-        init(stubResult: [String]) {
+        init(stubResult: [ChartDateModel]) {
             self.stubResult = stubResult
         }
         
-        func getResults() async -> [String] {
+        func getResults() async -> [ChartDateModel] {
             return stubResult
         }
         

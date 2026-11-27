@@ -16,6 +16,8 @@ enum AccessIDs {
         
         enum GraphView: String {
             case trainButton
+            case scatterGraph
+            case point
             
             var id: String {
                 let parent = String(describing: AccessIDs.self)

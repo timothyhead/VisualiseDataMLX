@@ -11,7 +11,11 @@ import SwiftUI
 struct VisualiseDataMLXApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if CommandLine.arguments.contains(Constants.UITests.launchArs) {
+                GraphView(viewModel: GraphView.ViewModel(engine: MockTrainable()))
+            } else {
+                ContentView()
+            }
         }
     }
 }

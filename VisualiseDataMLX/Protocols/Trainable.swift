@@ -9,5 +9,5 @@ import Foundation
 
 protocol Trainable {
     
-    func getResults() async -> [String] 
+    func getResults() async -> [ChartDateModel] 
 }
