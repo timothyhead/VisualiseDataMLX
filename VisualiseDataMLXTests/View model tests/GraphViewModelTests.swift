@@ -15,8 +15,9 @@ struct GraphViewModelTests {
         
         // given
         
-        let expected: [ChartDateModel] = [ChartDateModel(x: Constants.UITests.result.x, y: Constants.UITests.result.y)]
-        let engine: Trainable = MockEngine(stubResult: expected)
+        let expectedPoint: [ChartDataModel] = [ChartDataModel(x: Constants.UITests.result.x, y: Constants.UITests.result.y)]
+        let expected: TrainResult = TrainResult(regressionLine: expectedPoint)
+        let engine: RegressionTrainable = MockEngine(stubResult: expected)
         let sut = GraphView.ViewModel(engine: engine)
         
         // when
@@ -25,19 +26,22 @@ struct GraphViewModelTests {
         
         // then
         
-        #expect(sut.model.chartData == expected, "The results in the domain model should be \(expected)")
+        #expect(sut.model.chartTrainData == expected.regressionLine, "The results in the domain model should be \(expected)")
         
     }
+
     
-    class MockEngine: Trainable {
+    class MockEngine: RegressionTrainable {
         
-        let stubResult: [ChartDateModel]
+        var lossError: Float = 0
+       
+        let stubResult: TrainResult
         
-        init(stubResult: [ChartDateModel]) {
+        init(stubResult: TrainResult) {
             self.stubResult = stubResult
         }
         
-        func getResults() async -> [ChartDateModel] {
+        func train(points: [DataPoint], onLossUpdate: nonisolated(nonsending) (Float) async -> Void) async -> TrainResult {
             return stubResult
         }
         

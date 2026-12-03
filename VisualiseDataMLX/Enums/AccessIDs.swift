@@ -18,6 +18,17 @@ enum AccessIDs {
             case trainButton
             case scatterGraph
             case point
+            case errorGraph
+            var id: String {
+                let parent = String(describing: AccessIDs.self)
+                let child = self.rawValue
+                return "\(parent)_\(child)"
+            }
+        }
+        enum HubView: String {
+            case lineView
+            case carDataView
+            case sidebarButton
             
             var id: String {
                 let parent = String(describing: AccessIDs.self)

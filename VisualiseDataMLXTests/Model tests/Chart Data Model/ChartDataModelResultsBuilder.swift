@@ -20,9 +20,9 @@ struct ChartDateModelDataBuilder {
     }
 }
 
-extension ChartDateModel {
+extension ChartDataModel {
     
-    @MainActor static func make(@ChartDateModelDataBuilder _ configuration: () -> [ChartDateModelModifier]) -> ChartDateModel {
+    @MainActor static func make(@ChartDateModelDataBuilder _ configuration: () -> [ChartDateModelModifier]) -> ChartDataModel {
         
         var x: Float = 4
         var y: Float = 3
@@ -36,7 +36,7 @@ extension ChartDateModel {
                 
             }
         }
-        return ChartDateModel(x: x, y: y)
+        return ChartDataModel(x: x, y: y)
     }
 }
 /// in unit test

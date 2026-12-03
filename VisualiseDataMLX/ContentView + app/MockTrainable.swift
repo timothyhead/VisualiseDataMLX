@@ -8,9 +8,12 @@
 import Foundation
 
 
-class MockTrainable: Trainable {
+class MockTrainable: RegressionTrainable {
     
-    func getResults() async -> [ChartDateModel] {
-        return [ChartDateModel(x: Constants.UITests.result.x, y: Constants.UITests.result.y)]
+    func train(points: [DataPoint], onLossUpdate: nonisolated(nonsending) (Float) async -> Void) async -> TrainResult {
+        await onLossUpdate(Constants.UITests.errorResult)
+        return TrainResult(scatterPoints:  [ChartDataModel(x: Constants.UITests.result.x, y: Constants.UITests.result.y)]
+                           , regressionLine:  [ChartDataModel(x: Constants.UITests.result.x, y: Constants.UITests.result.y)])
     }
 }
+   

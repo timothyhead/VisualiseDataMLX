@@ -1,0 +1,37 @@
+{
+  "configurations" : [
+    {
+      "id" : "85415B74-A025-4FF2-BB9A-918249C1B0B5",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:VisualiseDataMLX.xcodeproj",
+      "identifier" : "2C66821930B868F7001C4637",
+      "name" : "VisualiseDataMLX"
+    },
+    "testInteropMode" : "complete"
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:VisualiseDataMLX.xcodeproj",
+        "identifier" : "2C66822630B868FA001C4637",
+        "name" : "VisualiseDataMLXTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:VisualiseDataMLX.xcodeproj",
+        "identifier" : "2C66823030B868FA001C4637",
+        "name" : "VisualiseDataMLXUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

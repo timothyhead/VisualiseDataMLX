@@ -62,10 +62,34 @@ continueAfterFailure = false
         exists = graphPage.pointExists(timeout: 3)
         
         XCTAssertTrue(exists, "The point should exist")
-
+  
+    }
+    func testErrorGraphExists() {
+        
+        let graphPage = graphView
+        
+        let exists = graphPage.errorGraphElementExists(timeout: 3)
+        
+        XCTAssertTrue(exists, "The error graph should exist")
+        
+    }
+    
+    func testTrainButtonUpdatesErrorChart() {
+        
+        let graphPage = graphView
+        
+        var exists = graphPage.lossPointExists(timeout: 3)
+        
+        XCTAssertFalse(exists, "The loss point should not exist")
+        
+        graphPage.pressTrainButton()
+        
+        exists = graphPage.lossPointExists(timeout: 3)
+        
+        XCTAssertTrue(exists, "The loss point should exist")
+        
         
         
         
     }
-
 }

@@ -8,8 +8,8 @@
 import Foundation
 
 nonisolated
-struct ChartDateModel: Identifiable, Equatable, Sendable {
-    var id: UUID
+struct ChartDataModel: Identifiable, Equatable, Sendable {
+    let id: UUID
     var x: Float
     var y: Float
     

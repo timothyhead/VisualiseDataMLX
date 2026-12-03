@@ -9,5 +9,6 @@ import Foundation
 
 protocol Trainable {
     
-    func getResults() async -> [ChartDateModel] 
+    func train(onLossUpdate: @Sendable (Float) async -> Void) async -> [ChartDataModel]
+    
 }

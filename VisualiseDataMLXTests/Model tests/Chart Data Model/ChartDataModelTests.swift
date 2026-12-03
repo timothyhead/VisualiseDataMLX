@@ -16,7 +16,7 @@ struct ChartDataModelTests {
         // given
         
         let expected: Float = 5.9
-        let sut = ChartDateModel.make {
+        let sut = ChartDataModel.make {
             ChartDateModelModifier.x(expected)
         }
         
@@ -32,7 +32,7 @@ struct ChartDataModelTests {
         // given
         
         let expected: Float = 5.7
-        let sut = ChartDateModel.make {
+        let sut = ChartDataModel.make {
             ChartDateModelModifier.y(expected)
         }
         

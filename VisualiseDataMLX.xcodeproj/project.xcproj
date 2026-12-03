@@ -20,6 +20,7 @@
     },
   ],
   "files": [
+    { "path": "VisualiseDataMLX.xctestplan" },
     {
       "kind": "folder",
       "path": "VisualiseDataMLX",
@@ -32,12 +33,14 @@
           "inclusions": [
             "Constants/Constants.swift",
             "Enums/AccessIDs.swift",
+            "Enums/ModelViews.swift",
           ],
         },
       ],
     },
     { "kind": "folder", "path": "VisualiseDataMLXTests", "target-membership": [ "VisualiseDataMLXTests" ] },
     { "kind": "folder", "path": "VisualiseDataMLXUITests", "target-membership": [ "VisualiseDataMLXUITests" ] },
+    { "kind": "group", "name": "Frameworks" },
     {
       "kind": "group",
       "name": "Products",
@@ -71,6 +74,10 @@
         }, {
           "package": "mlx-swift",
           "product-name": "MLXOptimizers",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "mlx-swift",
+          "product-name": "MLXRandom",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],

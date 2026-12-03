@@ -10,13 +10,10 @@ import MLX
 import MLXNN
 import MLXOptimizers
 
-actor NeuralEngine: Trainable {
+actor LineNeuralEngine: RegressionTrainable {
     
-    
-    var result: [ChartDateModel] = []
-    
-    
-    private func train() {
+   
+    internal func train(points: [DataPoint] = [], onLossUpdate: @Sendable (Float) async -> Void) async -> TrainResult {
         
         let model = LinearModel()
         
@@ -41,11 +38,17 @@ actor NeuralEngine: Trainable {
         
         // when
         
-        for _ in 0..<500 {
-            let (_, grads) = lossAndGrad(model, xs, ys)
+        for e in 0..<500 {
+            let (error, grads) = lossAndGrad(model, xs, ys)
             optimizer.update(model: model, gradients: grads)
             
             eval(model, optimizer)
+            
+            if e % 10 == 0 || e == 499 {
+                let currentLoss = error.asArray(Float.self).first ?? 0
+               await onLossUpdate(currentLoss)
+            }
+           
         }
         
         let testXs = MLXArray((0...10).map { Float($0) }, [11, 1])
@@ -54,19 +57,14 @@ actor NeuralEngine: Trainable {
         
         let testValues: [Float] = testXs.asArray(Float.self)
         let predictedValues: [Float] = predications.asArray(Float.self)
+      
         
-        
-        //        for (x,y) in zip(0...10, predictedValues) {
-        //            result.append("x: \(x) -> predicted y: \(String(format: "%.2f", y)) (expected: \(1.1 * Float(x) + 6.0))")
-        //        }
+        var result: [ChartDataModel] = []
         for (x, y) in zip(testValues, predictedValues) {
-            result.append(ChartDateModel(x: x, y: y))
+            result.append(ChartDataModel(x: x, y: y))
         }
+        return TrainResult(regressionLine: result)
     }
-    
-    func getResults() async -> [ChartDateModel] {
-        train()
-        return result
-    }
-    
+ 
+ 
 }
