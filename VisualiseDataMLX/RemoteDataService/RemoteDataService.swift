@@ -20,6 +20,7 @@ struct RemoteDataService: DataFetching {
     
     func fetchChartData() async throws -> [CarData] {
         
+        
         let (data, response) = try await session.data(from: endpoint)
         
         guard let httpResponse = response as? HTTPURLResponse,

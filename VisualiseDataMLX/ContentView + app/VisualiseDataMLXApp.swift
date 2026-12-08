@@ -12,7 +12,7 @@ struct VisualiseDataMLXApp: App {
     var body: some Scene {
         WindowGroup {
             if CommandLine.arguments.contains(Constants.UITests.launchArs) {
-                GraphView(viewModel: GraphView.ViewModel(engine: MockTrainable()))
+              //  GraphView(chartData: GraphView.ViewModel(engine: MockTrainable()), lossError: .constant(.lineView))
             } else {
                 ContentView()
             }

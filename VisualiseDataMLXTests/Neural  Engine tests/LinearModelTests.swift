@@ -55,7 +55,6 @@ struct LinearModelTests {
         eval(output)
         
         // then
-        print("output", output)
         
         let isClose: Bool = allClose(output, expected).item(Bool.self)
         

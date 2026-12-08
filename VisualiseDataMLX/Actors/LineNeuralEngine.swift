@@ -13,7 +13,7 @@ import MLXOptimizers
 actor LineNeuralEngine: RegressionTrainable {
     
    
-    internal func train(points: [DataPoint] = [], onLossUpdate: @Sendable (Float) async -> Void) async -> TrainResult {
+    internal func train(points: [DataPoint] = [], onLossUpdate: @Sendable (Float) async -> Void) async -> [ChartDataModel] {
         
         let model = LinearModel()
         
@@ -63,7 +63,7 @@ actor LineNeuralEngine: RegressionTrainable {
         for (x, y) in zip(testValues, predictedValues) {
             result.append(ChartDataModel(x: x, y: y))
         }
-        return TrainResult(regressionLine: result)
+        return result
     }
  
  

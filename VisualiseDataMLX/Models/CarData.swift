@@ -8,9 +8,9 @@
 import Foundation
 
 nonisolated
-struct CarData: Decodable {
-    var milesperGallon: Int
-    var horsepower: Int
+struct CarData: Decodable, Equatable {
+    var milesperGallon: Float?
+    var horsepower: Float?
     
     enum CodingKeys: String, CodingKey {
         case milesperGallon = "Miles_per_Gallon"

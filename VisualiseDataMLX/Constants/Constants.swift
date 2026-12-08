@@ -30,7 +30,7 @@ enum Constants {
         
     }
     enum dataService {
-        static let apiURL = URL(string: "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@2.8.4/dist/tf.min.js")!
+        static let apiURL = URL(string: "https://storage.googleapis.com/tfjs-tutorials/carsData.json")!
     }
     
     

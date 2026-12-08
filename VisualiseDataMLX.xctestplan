@@ -26,6 +26,7 @@
       }
     },
     {
+      "enabled" : false,
       "target" : {
         "containerPath" : "container:VisualiseDataMLX.xcodeproj",
         "identifier" : "2C66823030B868FA001C4637",

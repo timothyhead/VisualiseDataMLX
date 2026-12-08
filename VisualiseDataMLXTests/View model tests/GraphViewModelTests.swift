@@ -18,7 +18,7 @@ struct GraphViewModelTests {
         let expectedPoint: [ChartDataModel] = [ChartDataModel(x: Constants.UITests.result.x, y: Constants.UITests.result.y)]
         let expected: TrainResult = TrainResult(regressionLine: expectedPoint)
         let engine: RegressionTrainable = MockEngine(stubResult: expected)
-        let sut = GraphView.ViewModel(engine: engine)
+        let sut = HubView.ViewModel(engine: engine)
         
         // when
         

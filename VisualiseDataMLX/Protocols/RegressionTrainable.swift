@@ -10,5 +10,5 @@ import Foundation
 protocol RegressionTrainable {
     
     
-    func train(points: [DataPoint],  onLossUpdate: @Sendable (Float) async -> Void) async -> TrainResult
+    func train(points: [DataPoint],  onLossUpdate: @Sendable (Float) async -> Void) async -> [ChartDataModel]
 }

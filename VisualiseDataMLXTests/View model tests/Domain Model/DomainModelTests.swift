@@ -12,6 +12,23 @@ import Foundation
 
 @MainActor
 struct DomainModelTests {
+    
+    @Test func rawDataExists() async throws {
+        
+        // given
+        
+        let expected = [CarData(milesperGallon: 68, horsepower: 31)]
+        let sut = DomainModel.make {
+            DomainModelModifier.rawDate(expected)
+        }
+        
+        // when
+        
+        // then
+        
+        #expect(sut.rawData == expected, "The rawData property should be \(expected)")
+        
+    }
 
     @Test func chartTestDateExists() async throws {
         
@@ -26,7 +43,7 @@ struct DomainModelTests {
         
         // then
         
-        #expect(sut.chartTestData == expected, "The chartData property should be \(expected)")
+        #expect(sut.chartCarLIne == expected, "The chartData property should be \(expected)")
         
     }
     @Test func chartTrainDateExists() async throws {
@@ -120,6 +137,22 @@ struct DomainModelTests {
         let lossError: LossErrorModel = try #require(sut.lossError.first)
         
         #expect(lossError.step == expected.step, "The step should be \(expected.step)")
+        
+    }
+    @Test func currentViewExists() async throws {
+        
+        // given
+        
+        let expected: ModelViews = .carDataView
+        let sut = DomainModel.make {
+            DomainModelModifier.currentView(expected)
+        }
+        
+        // when
+        
+        // then
+        
+        #expect(sut.currentView == expected, "The currentView property should be \(expected)")
         
     }
 

@@ -26,8 +26,7 @@ enum AccessIDs {
             }
         }
         enum HubView: String {
-            case lineView
-            case carDataView
+           case graphView
             case sidebarButton
             
             var id: String {

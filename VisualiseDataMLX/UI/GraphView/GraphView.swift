@@ -10,33 +10,36 @@ import Charts
 
 struct GraphView: View {
     
-    @State private var viewModel = GraphView.ViewModel()
-    
-    init(viewModel: GraphView.ViewModel = GraphView.ViewModel()) {
-       _viewModel = State(initialValue: viewModel)
-    }
+    var chartData: [ChartDataModel]
+    var lossError: [LossErrorModel]
+    var lineData: [ChartDataModel]
+  
     
     var body: some View {
         VStack {
-            Button("Train") {
-                Task {
-                   await viewModel.train()
-                    print("Model loss point \(viewModel.model.lossError)")
-                }
-            }
-            .accessibilityIdentifier(AccessIDs.UI.GraphView.trainButton.id)
             HStack {
-                Chart(viewModel.model.chartTrainData) { data in
-                    PointMark(
-                        x: .value("x", data.x),
-                        y: .value("y", data.y)
-                    )
-                    .foregroundStyle(.red)
-                    .accessibilityLabel(Constants.UITests.point(x: data.x, y: data.y))
+                Chart(chartData) { data in
+                    
+                    ForEach(chartData) { data in
+                        PointMark(
+                            x: .value("miles per gallon", data.x),
+                            y: .value("horsepower", data.y)
+                        )
+                        .foregroundStyle(.red)
+                        .accessibilityLabel(Constants.UITests.point(x: data.x, y: data.y))
+                    }
+                    ForEach(lineData) { data in
+                        LineMark(
+                            x: .value("x", data.x),
+                            y: .value("y", data.y)
+                            )
+                    }
+                    .foregroundStyle(.blue)
+                 
                 }
-                .frame(width: 250, height: 250)
+                .frame(width: 500, height: 500)
                 .accessibilityIdentifier(AccessIDs.UI.GraphView.scatterGraph.id)
-                Chart(viewModel.model.lossError) { loss in
+                Chart(lossError) { loss in
                     LineMark(
                         x: .value("Step", loss.step),
                         y: .value("Loss", loss.error)
@@ -45,16 +48,19 @@ struct GraphView: View {
                     .accessibilityLabel(Constants.UITests.lossPoint(step: loss.step, error: loss.error))
                     
                 }
-                .frame(width: 250, height: 250)
+                .frame(width: 500, height: 500)
                 .accessibilityIdentifier(AccessIDs.UI.GraphView.errorGraph.id)
                 
             }
-            .padding()
+            
+            .padding(.horizontal, 50)
             
         }
+
+        
     }
 }
 
 #Preview {
-    GraphView()
+    GraphView(chartData: [], lossError: [], lineData: [])
 }
