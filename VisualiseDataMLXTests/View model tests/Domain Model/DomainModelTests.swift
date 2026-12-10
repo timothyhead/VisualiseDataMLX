@@ -43,7 +43,7 @@ struct DomainModelTests {
         
         // then
         
-        #expect(sut.chartCarLIne == expected, "The chartData property should be \(expected)")
+        #expect(sut.chartCarLine == expected, "The chartData property should be \(expected)")
         
     }
     @Test func chartTrainDateExists() async throws {

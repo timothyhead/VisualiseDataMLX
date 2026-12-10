@@ -28,7 +28,7 @@ struct RemoteDataServiceTesting {
             
             // given
             
-            let expectedMilesPerGallon: Int = 45
+            let expectedMilesPerGallon: Float = 45
             
             let json = """
 [

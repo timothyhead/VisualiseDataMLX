@@ -22,7 +22,7 @@ struct HubView: View {
             } detail: {
                 Text("Cost \(viewModel.model.lossError.last?.error ?? 0)")
                     .padding()
-                GraphView(chartData: viewModel.model.currentView == .lineView ? viewModel.model.chartTrainData : viewModel.model.chartCarData, lossError: viewModel.model.lossError, lineData: viewModel.model.chartCarLIne)
+                GraphView(chartData: viewModel.model.currentView == .lineView ? viewModel.model.chartTrainData : viewModel.model.chartCarData, lossError: viewModel.model.lossError, lineData: viewModel.model.chartCarLine)
                     .accessibilityIdentifier(AccessIDs.UI.HubView.graphView.id)
                     .navigationTitle(viewModel.model.currentView.rawValue)
                     .toolbar {

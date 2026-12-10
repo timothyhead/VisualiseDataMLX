@@ -12,7 +12,7 @@ struct DomainModel: Identifiable {
     let id: UUID = UUID()
   
     var rawData: [CarData]
-    var chartCarLIne: [ChartDataModel]
+    var chartCarLine: [ChartDataModel]
     var chartTrainData: [ChartDataModel]
     var lossError: [LossErrorModel]
     var step: Int
@@ -39,7 +39,7 @@ struct DomainModel: Identifiable {
     // step starts at one to refect the first epoch
     init(rawData: [CarData] = [], chartTestData: [ChartDataModel] = [], chartTrainData: [ChartDataModel] = [], mlxError: Float = 1, lossError: [LossErrorModel] = [], step: Int = 0, currentView: ModelViews = .lineView) {
         self.rawData = rawData
-        self.chartCarLIne = chartTestData
+        self.chartCarLine = chartTestData
         self.chartTrainData = chartTrainData
         self.mlxError = mlxError
         self.lossError = lossError

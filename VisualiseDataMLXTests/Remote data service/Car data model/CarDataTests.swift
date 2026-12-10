@@ -14,7 +14,7 @@ struct CarDataTests {
         
         // given
         
-        let expected = 4
+        let expected: Float = 4
         let sut = await CarData.make {
             CarDataModifier.horsepower(expected)
         }
@@ -30,7 +30,7 @@ struct CarDataTests {
         
         // given
         
-        let expected = 7
+        let expected: Float = 7
         let sut = await CarData.make {
             CarDataModifier.milesperGallon(expected)
         }

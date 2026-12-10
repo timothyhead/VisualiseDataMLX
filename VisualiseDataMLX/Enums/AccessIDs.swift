@@ -27,7 +27,7 @@ enum AccessIDs {
         }
         enum HubView: String {
            case graphView
-            case sidebarButton
+        case sidebarButton
             
             var id: String {
                 let parent = String(describing: AccessIDs.self)

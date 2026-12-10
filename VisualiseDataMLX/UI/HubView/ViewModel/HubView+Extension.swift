@@ -23,6 +23,9 @@ extension HubView {
             self.engine = engine
             self.dataService = dataService
         }
+        /// Trains the neural network and updates the model.
+        /// Sets the Neural engine type using RegressionTrainable.
+        /// Uses currentView property in model to choose right engine.
         @MainActor
         func train() async {
             
@@ -41,11 +44,13 @@ extension HubView {
             if model.currentView == .lineView {
                 model.chartTrainData = data
             } else if model.currentView == .carDataView {
-                model.chartCarLIne = data
+                model.chartCarLine = data
 
             }
           
         }
+        /// Downloads the car data from the internet using the dataService.
+        /// Called in a task in the HubViewwhen the model currentView property is selected.
         @MainActor
         func loadData() async {
             isLoading = true

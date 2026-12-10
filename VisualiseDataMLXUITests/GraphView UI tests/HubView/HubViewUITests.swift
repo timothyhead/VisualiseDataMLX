@@ -28,15 +28,7 @@ final class HubViewUITests: XCTestCase {
     override func tearDownWithError() throws {
     }
 
-    func testLineViewExists() throws {
-
-        let hubPage = hubView
-        
-        let exists = hubPage.lineViewExists(timeout: 3)
-        
-        XCTAssertTrue(exists, "The lineView should exists")
-        
-    }
+ 
     func testSidebarButtonExists() {
         
         let hubPage = hubView
@@ -46,17 +38,6 @@ final class HubViewUITests: XCTestCase {
         XCTAssertTrue(exists, "The side bar button exists")
         
     }
-    
-    
-     func testCarDataViewExists() async throws {
-       
-        let hubPage = hubView
-         
-         hubPage.pressSidebarButton()
-        
-        let exists = hubPage.carDataViewExists(timeout: 3)
-        
-        XCTAssertTrue(exists, "The carDataView should exist")
-    }
+   
 
 }

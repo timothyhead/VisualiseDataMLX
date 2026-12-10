@@ -9,8 +9,8 @@ import Foundation
 @testable import VisualiseDataMLX
 
 enum CarDataModifier {
-    case horsepower(Int)
-    case milesperGallon(Int)
+    case horsepower(Float?)
+    case milesperGallon(Float?)
 }
 @resultBuilder
 struct CarDataDataBuilder {
@@ -24,8 +24,8 @@ extension CarData {
     
     @MainActor static func make(@CarDataDataBuilder _ configuration: () -> [CarDataModifier]) -> CarData {
         
-        var horsepower: Int = 4
-        var milesperGallon: Int = 3
+        var horsepower: Float? = 4
+        var milesperGallon: Float? = 3
         
         for modifier in configuration() {
             switch modifier {
